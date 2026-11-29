@@ -3,6 +3,8 @@
 // bits fly on their own simple ballistics and bounce off the rock; they never touch the build.
 import { createRandom } from '../random.js';
 
+const NAMES = { road: 'DECK', wood: 'TIMBER', steel: 'GIRDER', rope: 'ROPE', rocket: 'ROCKET', spring: 'SPRING' };
+
 const LOOK = {
   wood: { chip: '#c88a4c', count: 14 },
   road: { chip: '#8a5a32', count: 16 },
@@ -16,6 +18,7 @@ export function createEffects(terrain, seed = 5) {
   const rnd = createRandom(seed);
   const bits = [];
   const halves = [];
+  const labels = [];
   let shake = 0;
 
   function burst(x, y, n, color, speed, life, size, gravity = 900) {
@@ -36,6 +39,13 @@ export function createEffects(terrain, seed = 5) {
       halves.push({ mat: e.mat, x: (sx + mx) / 2, y: (sy + my) / 2, len: Math.hypot(mx - sx, my - sy), ang: Math.atan2(my - sy, mx - sx), vx: rnd.range(-60, 60), vy: rnd.range(-160, -40), spin: rnd.range(-6, 6), life: 2.6 });
     }
     shake = Math.min(10, shake + (e.mat === 'steel' ? 5 : 3));
+    // A callout names what gave way, so a collapse reads as a chain of failures, not a blur.
+    // Failures close together in space and time share one callout that counts them.
+    const name = NAMES[e.mat] ?? 'PART';
+    const near = labels.find((l) => l.name === name && l.max - l.life < 1 && Math.hypot(l.x - e.x, l.y - e.y) < 160);
+    if (near) { near.count += 1; near.text = `${name} \u00d7${near.count} SNAPPED`; near.life = near.max; return; }
+    if (labels.length > 8) labels.shift();
+    labels.push({ x: e.x, y: e.y - 14, name, count: 1, text: `${name} SNAPPED`, life: 1.6, max: 1.6 });
   }
 
   function impact(e) {
@@ -72,6 +82,10 @@ export function createEffects(terrain, seed = 5) {
       h.life -= dt;
       if (h.life <= 0) halves.splice(i, 1);
     }
+    for (let i = labels.length - 1; i >= 0; i--) {
+      labels[i].life -= dt; labels[i].y -= 26 * dt;
+      if (labels[i].life <= 0) labels.splice(i, 1);
+    }
     shake *= Math.pow(0.02, dt);
   }
 
@@ -94,7 +108,17 @@ export function createEffects(terrain, seed = 5) {
       else { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillRect(-p.size, -p.size / 3, p.size * 2, p.size / 1.5); g.restore(); }
     }
     g.globalAlpha = 1;
+    g.textAlign = 'center';
+    for (const l of labels) {
+      const age = l.max - l.life;
+      const pop = age < 0.12 ? 0.6 + age * 3.3 : 1;
+      g.globalAlpha = Math.min(1, l.life / 0.4);
+      g.font = `900 ${Math.round(20 * pop)}px system-ui, sans-serif`;
+      g.lineWidth = 5; g.strokeStyle = 'rgba(30,10,6,0.9)'; g.strokeText(l.text, l.x, l.y);
+      g.fillStyle = '#ffd23f'; g.fillText(l.text, l.x, l.y);
+    }
+    g.globalAlpha = 1;
   }
 
-  return { take, update, draw, shake: () => shake, clear: () => { bits.length = 0; halves.length = 0; shake = 0; } };
+  return { take, update, draw, shake: () => shake, clear: () => { bits.length = 0; halves.length = 0; labels.length = 0; shake = 0; } };
 }

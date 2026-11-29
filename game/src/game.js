@@ -161,7 +161,7 @@ export function createGame({ hud, audio, storage }) {
     if (s.running) return { level: s.level, nodes: s.sim.nodes, beams: s.sim.beams, effects: s.effects, running: true, time: s.time, stressView: s.stressView, camera: s.camera.cam };
     const nodes = [...s.board.nodes.values()];
     const beams = [...s.board.beams.values()].map((b) => ({ ...b, a: s.board.nodes.get(b.a), b: s.board.nodes.get(b.b), load: 0 }));
-    return { level: s.level, nodes, beams, effects: s.effects, running: false, time: s.time, stressView: false, edit: s.edit };
+    return { level: s.level, nodes, beams, effects: s.effects, running: false, time: s.time, stressView: false, edit: s.edit, camera: s.camera.cam };
   }
 
   return {

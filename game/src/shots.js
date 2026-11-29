@@ -2,7 +2,7 @@
 // real simulation forward for a fixed time (or until something it waits for happens), and stops
 // on that frame, so every screenshot is the game's own code at a moment a player would see.
 import { LEVELS } from './levels.js';
-import { cinderRover, gullyTruss, kilnWreckingBall, lobRocketStone } from './samples.js';
+import { gullyBareDeck, gullyTruss, kilnWreckingBall, lobRocketStone } from './samples.js';
 
 const STEP = 1 / 60;
 const levelIndex = (key) => LEVELS.findIndex((l) => l.key === key);
@@ -30,6 +30,17 @@ const SCENES = {
     run(game, 6, paint, (s) => s.sim.stats.snapped >= 2, Number(new URLSearchParams(window.location.search).get('after') ?? 40));
     hud.showResult(null);
   },
+  /** Rustgully, the cheap way: a bare deck gives under the Mule, stress view on, parts snapping. */
+  failure(game, hud, paint) {
+    game.startLevel(levelIndex('gully'));
+    game.loadBuild(gullyBareDeck());
+    game.pickTool('road');
+    game.state.stressView = true;
+    game.startTest();
+    const q = new URLSearchParams(window.location.search);
+    run(game, 8, paint, (s) => s.sim.stats.snapped >= 1, Number(q.get('after') ?? 34));
+    hud.showResult(null);
+  },
   /** Rustgully: the Mule halfway over a Warren truss, stress view on. */
   bridge(game, hud, paint) {
     game.startLevel(levelIndex('gully'));
@@ -55,13 +66,16 @@ const SCENES = {
     game.startTest();
     run(game, 12, paint, (s) => s.result !== null);
   },
-  /** Cinder Ridge in the editor: the rover drawn in the build bay, a beam being placed. */
+  /** Rustgully in the editor: the truss half drawn, the next steel girder being dragged into place. */
   build(game, hud, paint) {
-    game.startLevel(levelIndex('rover'));
-    game.loadBuild(cinderRover());
+    game.startLevel(levelIndex('gully'));
+    game.loadBuild(gullyTruss());
+    for (const [x, y] of [[886, 502], [911, 556], [959, 556], [1007, 556], [1056, 556], [983, 502], [1113, 565]]) game.state.board.erase(x, y);
+    game.loadBuild(game.state.board.toSpec());
     game.pickTool('steel');
-    game.pointerDown(270, 566, 0);
-    game.pointerMove(330, 500);
+    Object.assign(game.state.camera.cam, { x: 790, y: 500, zoom: 1.4 });
+    game.pointerDown(838.3, 502, 0);
+    game.pointerMove(940, 500);
     paint();
   },
 };
