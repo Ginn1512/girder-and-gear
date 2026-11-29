@@ -79,7 +79,7 @@ export function createGame({ hud, audio, storage }) {
       audio.sfx('win');
     } else audio.sfx('lose');
     s.result = {
-      won: outcome.won, stars, why: outcome.why ?? '', hasNext: s.index < LEVELS.length - 1,
+      won: outcome.won, time: outcome.time, stars, why: outcome.why ?? '', hasNext: s.index < LEVELS.length - 1,
       line: stars === 3 ? 'Under par. The foreman is impressed.' : stars === 2 ? `Within budget. Par is $${s.level.par.toLocaleString('en-US')}.` : 'Over budget, but it works.',
       stats: [['Build cost', `$${cost.toLocaleString('en-US')}`], ['Budget', `$${s.level.budget.toLocaleString('en-US')}`], ['Time', `${outcome.time.toFixed(1)} s`], ['Parts snapped', String(s.sim.stats.snapped)]],
     };
@@ -99,7 +99,8 @@ export function createGame({ hud, audio, storage }) {
         const outcome = s.goal.check(s.slow ? PHYS.step * 0.3 : PHYS.step);
         if (outcome) finish(outcome);
       }
-      hud.setReadout(s.sim, s.goal.progress(), s.level);
+      // Once the job is judged the readout freezes, so it always agrees with the result card.
+      if (s.result === null || s.sim.stats.time === s.result.time) hud.setReadout(s.sim, s.goal.progress(), s.level);
       s.camera.track(s.sim.nodes, s.level, s.cameraSnap);
     } else if (!s.running) s.camera.rest();
     s.effects?.update(s.slow ? dt * 0.3 : dt);

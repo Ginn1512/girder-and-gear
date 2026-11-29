@@ -26,6 +26,7 @@ export function createHud(handlers) {
 
   function setTools(tools, active) {
     toolbar.innerHTML = '';
+    toolbar.classList.toggle('many', tools.length > 8);
     buttons = new Map();
     tools.forEach((tool, i) => {
       const b = document.createElement('button');

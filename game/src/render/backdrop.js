@@ -40,7 +40,7 @@ export function paintBackdrop(level) {
   ridge(g, rnd, 560, 36, '#584865');
   // Distant gantry cranes: the yard's silhouette.
   g.strokeStyle = 'rgba(52,40,62,0.9)'; g.lineWidth = 3;
-  for (const x of [180, 1460]) {
+  for (const x of [1460]) {
     g.beginPath(); g.moveTo(x, 600); g.lineTo(x, 380); g.lineTo(x + 120, 380); g.moveTo(x, 420); g.lineTo(x + 60, 380); g.moveTo(x + 100, 380); g.lineTo(x + 100, 430); g.stroke();
   }
   // The far wall of the cut: dark rock behind every gap, so a gully reads as deep, not as sky.
@@ -117,8 +117,9 @@ export function drawGoalMarks(g, level, t) {
     const [x0, y, x1] = goal.line;
     g.strokeStyle = 'rgba(255,72,60,0.9)'; g.setLineDash([14, 8]); g.lineWidth = 3;
     g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.setLineDash([]);
-    g.fillStyle = '#ff5a4a'; g.font = 'bold 18px system-ui, sans-serif'; g.textAlign = 'left';
-    g.fillText('CAP BELOW THIS LINE', x0, y - 10);
+    // Right-aligned at the far end of the line, clear of the tower that stands over its middle.
+    g.fillStyle = '#ff5a4a'; g.font = 'bold 18px system-ui, sans-serif'; g.textAlign = 'right';
+    g.fillText('CAP BELOW THIS LINE', x1, y - 10);
   }
   if (level.buildZone) {
     const [x0, y0, x1, y1] = level.buildZone;

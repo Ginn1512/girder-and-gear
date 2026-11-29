@@ -29,6 +29,9 @@ const SCENES = {
     game.startTest();
     run(game, 6, paint, (s) => s.sim.stats.snapped >= 2, Number(new URLSearchParams(window.location.search).get('after') ?? 40));
     hud.showResult(null);
+    // Frame the crane, the ball's whole drop-and-swing trace and the breaking tower together.
+    game.state.camera.cam.follow = false;
+    Object.assign(game.state.camera.cam, { x: 975, y: 420, zoom: 1.28 });
   },
   /** Rustgully, the cheap way: a bare deck gives under the Mule, stress view on, parts snapping. */
   failure(game, hud, paint) {
@@ -59,12 +62,15 @@ const SCENES = {
     game.startTest();
     run(game, 0.84, paint);
   },
-  /** Rustgully, done: the crate is at the flag and the job card shows the stars. */
+  /** Rustgully, done: a lean Warren truss held, the crate is at the flag, the job card shows three stars. */
   result(game, hud, paint) {
     game.startLevel(levelIndex('gully'));
-    game.loadBuild(gullyTruss());
+    game.loadBuild(gullyTruss(84));
     game.startTest();
-    run(game, 12, paint, (s) => s.result !== null);
+    run(game, 12, paint, (s) => s.result !== null, 6);
+    // Pull back so the finished truss and the truck at the flag share the frame under the job card.
+    game.state.camera.cam.follow = false;
+    Object.assign(game.state.camera.cam, { x: 930, y: 500, zoom: 1.22 });
   },
   /** Rustgully in the editor: the truss half drawn, the next steel girder being dragged into place. */
   build(game, hud, paint) {

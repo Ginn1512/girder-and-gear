@@ -70,7 +70,7 @@ export const LEVELS = [
     tools: ['wood', 'steel', 'rope', 'spring', 'rocket', 'wheel', 'motor', 'boulder', 'erase'],
     budget: 2400,
     par: 1300,
-    goal: { type: 'below', who: 'kiln-cap', y: 600, line: [960, 600, 1400, 600] },
+    goal: { type: 'below', who: 'kiln-cap', y: 600, line: [960, 600, 1480, 600] },
     timeLimit: 16,
   },
   {

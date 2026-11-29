@@ -7,10 +7,10 @@ const joint = (x, y, extra = {}) => ({ id: `s${++n}`, x, y, ...extra });
 const beam = (a, b, mat) => ({ id: `sb${++n}`, a: a.id ?? a, b: b.id ?? b, mat });
 
 /** Rustgully: a six-bay Warren truss, road deck below, timber web, steel top chord. */
-export function gullyTruss() {
+export function gullyTruss(rise = 108) {
   n = 0;
   const nodes = [], beams = [];
-  const bays = 6, x0 = 500, x1 = 1080, y = 610, rise = 108;
+  const bays = 6, x0 = 500, x1 = 1080, y = 610;
   const deck = ['bolt0'];
   for (let i = 1; i < bays; i++) { const j = joint(x0 + ((x1 - x0) * i) / bays, y); nodes.push(j); deck.push(j.id); }
   deck.push('bolt3');
