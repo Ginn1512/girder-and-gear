@@ -4,7 +4,7 @@
 //   node tools/check-jobs.mjs
 import { createGame } from '../game/src/game.js';
 import { LEVELS } from '../game/src/levels.js';
-import * as samples from '../game/src/samples.js';
+import * as samples from '../game/src/sample-builds.js';
 
 const quiet = new Proxy({}, { get: () => () => {} });
 const audio = { start() {}, play() {}, sfx() {}, toggle() {} };

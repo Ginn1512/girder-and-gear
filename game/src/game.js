@@ -8,6 +8,7 @@ import { createSimulation } from './physics/simulation.js';
 import { createBlueprint } from './blueprint.js';
 import { createGoalCheck, starsFor } from './goals.js';
 import { createEffects } from './render/effects.js';
+import { createFlightTraces } from './render/flight-traces.js';
 import { createCamera } from './camera.js';
 
 export function createGame({ hud, audio, storage }) {
@@ -15,7 +16,7 @@ export function createGame({ hud, audio, storage }) {
     index: 0, level: null, terrain: null, board: null, tool: null, grid: true, stressView: false,
     sim: null, goal: null, effects: null, running: false, paused: false, slow: false, result: null,
     edit: { plan: null, hover: null, from: null, grid: true, tool: null }, time: 0, progress: loadProgress(),
-    camera: createCamera(), cameraSnap: false,
+    camera: createCamera(), cameraSnap: false, traces: createFlightTraces(),
   };
 
   function loadProgress() {
@@ -54,6 +55,7 @@ export function createGame({ hud, audio, storage }) {
     s.sim = createSimulation(s.board.toSpec(), s.terrain);
     s.goal = createGoalCheck(s.level, s.sim);
     s.effects.clear();
+    s.traces.clear();
     s.running = true; s.paused = false; s.result = null;
     s.edit.plan = null; s.edit.from = null;
     hud.showResult(null);
@@ -91,6 +93,7 @@ export function createGame({ hud, audio, storage }) {
       s.sim.step(s.slow ? PHYS.step * 0.3 : PHYS.step);
       const events = s.sim.drainEvents();
       s.effects.take(events);
+      s.traces.record(s.sim.nodes);
       audio.play(events);
       if (s.result === null) {
         const outcome = s.goal.check(s.slow ? PHYS.step * 0.3 : PHYS.step);
@@ -158,7 +161,7 @@ export function createGame({ hud, audio, storage }) {
 
   /** What the renderer draws this frame. */
   function frame() {
-    if (s.running) return { level: s.level, nodes: s.sim.nodes, beams: s.sim.beams, effects: s.effects, running: true, time: s.time, stressView: s.stressView, camera: s.camera.cam };
+    if (s.running) return { level: s.level, nodes: s.sim.nodes, beams: s.sim.beams, effects: s.effects, traces: s.traces, running: true, time: s.time, stressView: s.stressView, camera: s.camera.cam };
     const nodes = [...s.board.nodes.values()];
     const beams = [...s.board.beams.values()].map((b) => ({ ...b, a: s.board.nodes.get(b.a), b: s.board.nodes.get(b.b), load: 0 }));
     return { level: s.level, nodes, beams, effects: s.effects, running: false, time: s.time, stressView: false, edit: s.edit, camera: s.camera.cam };

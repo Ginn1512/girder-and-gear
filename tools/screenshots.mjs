@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 const here = fileURLToPath(new URL('..', import.meta.url));
 const root = join(here, 'game');
 const out = join(here, 'screenshots');
-const SHOTS = [['1-bridge-fails.jpg', 'failure'], ['2-kiln-collapse.jpg', 'collapse'], ['3-building-truss.jpg', 'build'], ['4-job-done.jpg', 'result']];
+const SHOTS = [['1-bridge-fails.jpg', 'failure'], ['2-kiln-collapse.jpg', 'collapse'], ['3-rover-editor.jpg', 'roverBuild'], ['4-lob-job-done.jpg', 'lobResult']];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 
 const server = createServer(async (req, res) => {

@@ -1,7 +1,7 @@
 // The yard's jobs. Each level gives the rock (polygons), the bolts the player may build from,
 // the ready-made parts it places, the tools on sale, a budget with a par for the third star, and
 // a goal the goals module checks while the test runs.
-import { testTruck, timberTower } from './prefabs.js';
+import { testTruck, timberTower } from './prefab-builds.js';
 
 const FLOOR = 900;
 

@@ -1,13 +1,13 @@
 // Boot and the loop: the yard advances in fixed 1/60 s steps (catching up after a slow frame,
 // dropping a long stall), and the renderer paints the current frame. ?shot=<name> stages one of
-// the screenshot scenes instead (see shots.js) and sets window.__shotReady once it is painted.
+// the screenshot scenes instead (see screenshot-scenes.js) and sets window.__shotReady once it is painted.
 import { PHYS } from './config.js';
 import { createAudio } from './audio.js';
 import { createGame } from './game.js';
 import { bindInput } from './input.js';
 import { createRenderer } from './render/renderer.js';
 import { createHud } from './ui/hud.js';
-import { stageShot } from './shots.js';
+import { stageShot } from './screenshot-scenes.js';
 
 const canvas = document.getElementById('yard');
 const renderer = createRenderer(canvas);

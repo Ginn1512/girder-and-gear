@@ -2,6 +2,7 @@
 // riveted steel, woven rope that sags when slack, coiled springs, finned rocket tubes), and every
 // beam blushes from amber to red as its load nears its breaking point. Wheels spin their treads,
 // boulders roll their cracks, bolts sit on hex plates.
+import { PARTS } from '../config.js';
 import { roadTexture, ropeTexture, steelTexture, woodTexture } from './textures.js';
 
 let tex = null;
@@ -121,7 +122,9 @@ export function drawJoint(g, n) {
   g.fillStyle = '#c8d0d8'; g.beginPath(); g.arc(n.x - 1, n.y - 1, 3, 0, Math.PI * 2); g.fill();
 }
 
-export function drawWheel(g, n) {
+export function drawWheel(g, part) {
+  // A wheel still on the drawing board has no radius of its own yet: give it the yard's standard one.
+  const n = part.r ? part : { ...part, r: PARTS.wheel.radius };
   g.save();
   g.translate(n.x, n.y);
   g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(2, n.r - 2, n.r * 0.9, 5, 0, 0, Math.PI * 2); g.fill();
@@ -138,7 +141,8 @@ export function drawWheel(g, n) {
   g.restore();
 }
 
-export function drawBoulder(g, n) {
+export function drawBoulder(g, part) {
+  const n = part.r ? part : { ...part, r: part.look === 'crate' ? 17 : PARTS.boulder.radius };
   g.save();
   g.translate(n.x, n.y);
   g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(3, n.r - 1, n.r, 5, 0, 0, Math.PI * 2); g.fill();

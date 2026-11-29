@@ -108,6 +108,7 @@ export function createRenderer(canvas) {
     g.drawImage(backdrop, 0, 0);
     if (!frame.running && frame.edit && frame.edit.grid) drawGrid();
     drawGoalMarks(g, frame.level, frame.time);
+    if (frame.running && frame.traces) frame.traces.draw(g);
     if (frame.running) { trackTrails(frame.nodes); drawTrails(); } else trails.clear();
     drawBuild(g, frame.nodes, frame.beams, { stressView: frame.stressView, running: frame.running, time: frame.time, locked: !frame.running });
     if (frame.effects) frame.effects.draw(g);

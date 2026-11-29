@@ -2,7 +2,7 @@
 // real simulation forward for a fixed time (or until something it waits for happens), and stops
 // on that frame, so every screenshot is the game's own code at a moment a player would see.
 import { LEVELS } from './levels.js';
-import { gullyBareDeck, gullyTruss, kilnWreckingBall, lobRocketStone } from './samples.js';
+import { cinderRover, gullyBareDeck, gullyTruss, kilnWreckingBall, lobRocketStone } from './sample-builds.js';
 
 const STEP = 1 / 60;
 const levelIndex = (key) => LEVELS.findIndex((l) => l.key === key);
@@ -77,6 +77,25 @@ const SCENES = {
     game.pointerDown(838.3, 502, 0);
     game.pointerMove(940, 500);
     paint();
+  },
+  /** Cinder Ridge in the editor, zoomed on the build bay: a sprung three-axle rover, a brace being placed. */
+  roverBuild(game, hud, paint) {
+    game.startLevel(levelIndex('rover'));
+    game.loadBuild(cinderRover());
+    game.pickTool('steel');
+    Object.assign(game.state.camera.cam, { x: 400, y: 500, zoom: 2 });
+    game.pointerDown(210, 560, 0);
+    game.pointerMove(250, 480);
+    paint();
+  },
+  /** Quarry Lob, done: the stone sits in the hopper, its dotted flight trace arcing over the wall. */
+  lobResult(game, hud, paint) {
+    game.startLevel(levelIndex('lob'));
+    game.loadBuild(lobRocketStone());
+    game.pickTool('rocket');
+    game.state.camera.cam.follow = false;
+    game.startTest();
+    run(game, 14, paint, (s) => s.result !== null, 10);
   },
 };
 

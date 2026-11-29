@@ -30,12 +30,12 @@ body.running #mode-tag { background: #c0392b; }
 #budget-par { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; opacity: 0.8; }
 .actions { display: flex; gap: 6px; }
 
-#toolbar { position: fixed; left: 10px; top: 72px; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
-.tool { display: grid; grid-template-columns: 44px auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; width: 140px; padding: 4px 8px 4px 4px; text-align: left; }
-.tool canvas { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); }
-.tool-name { font-weight: 700; }
-.tool-name kbd { margin: 0 6px 0 0; }
-.tool-price { font-size: 11px; color: var(--dim); }
+#toolbar { position: fixed; left: 8px; top: 68px; display: flex; flex-direction: column; gap: 4px; padding: 5px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
+.tool { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 62px; padding: 3px 2px; text-align: center; }
+.tool canvas { width: 38px; height: 38px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); }
+.tool-name { font-weight: 700; font-size: 11px; white-space: nowrap; }
+.tool-name kbd { margin: 0 3px 0 0; padding: 1px 3px; }
+.tool-price { font-size: 10px; color: var(--dim); }
 .tool.active { background: rgba(255, 207, 63, 0.22); border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
 body.running #toolbar { opacity: 0.55; }
 
