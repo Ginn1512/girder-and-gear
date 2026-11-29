@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girder &amp; Gear: a workshop physics sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="yard" aria-label="The yard: draw beams between bolts and joints, then test your build"></canvas>
+
+<header id="jobbar">
+  <div class="brand"><span class="logo">G&amp;G</span><span>Girder &amp; Gear</span></div>
+  <div class="job"><div class="job-head"><span id="job-step"></span><strong id="job-name"></strong><span id="mode-tag">BUILDING</span></div><div id="job-brief"></div></div>
+  <div id="budget"><div class="budget-row"><span>Budget</span><span id="budget-text"></span></div><div class="budget-track"><div id="budget-fill"></div><i id="budget-par" title="par"></i></div></div>
+  <nav class="actions">
+    <button id="btn-test" class="primary"></button>
+    <button id="btn-undo" title="Undo (Z)">Undo <kbd>Z</kbd></button>
+    <button id="btn-reset" title="Clear the board">Clear</button>
+    <button id="btn-stress" title="Show every part's load (Tab)">Stress <kbd>Tab</kbd></button>
+    <button id="btn-jobs" title="Job board (Esc)">Jobs <kbd>Esc</kbd></button>
+  </nav>
+</header>
+
+<aside id="toolbar" aria-label="Parts"></aside>
+
+<section id="readout" hidden>
+  <div><dt>Time</dt><dd id="ro-time">0.0 s</dd></div>
+  <div><dt>Snapped</dt><dd id="ro-snapped">0</dd></div>
+  <div><dt>Peak load</dt><dd id="ro-peak">0%</dd></div>
+  <div class="goalbar"><dt>Goal</dt><dd><span id="ro-goal"></span></dd></div>
+</section>
+
+<footer id="hints"><kbd>drag</kbd> build a beam · <kbd>right-click</kbd> erase · <kbd>G</kbd> grid · <kbd>S</kbd> slow-mo · <kbd>P</kbd> pause · <kbd>F</kbd> follow cam · <kbd>R</kbd> rerun · drag parts while testing</footer>
+
+<section id="result" hidden>
+  <h2 id="result-title"></h2>
+  <div id="result-stars"></div>
+  <p id="result-why"></p>
+  <dl id="result-stats"></dl>
+  <div class="result-actions"><button id="btn-keep">Keep building</button><button id="btn-retry">Rerun</button><button id="btn-next" class="primary">Next job</button></div>
+</section>
+
+<section id="board" hidden>
+  <h1>Girder &amp; Gear</h1>
+  <p class="tagline">The yard has work. Draw timber, steel and rope between the bolts, bolt on wheels and rockets, then test it and watch every joint carry its load.</p>
+  <div id="board-list"></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
